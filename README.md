@@ -1,0 +1,1 @@
+# smart_food_waste_prediction
