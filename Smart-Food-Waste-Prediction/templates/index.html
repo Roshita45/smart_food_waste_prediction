@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Food Waste Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AI • MACHINE LEARNING • SUSTAINABILITY</p>
+      <h1>Smart Food Waste Prediction</h1>
+      <p class="subheading">Plan the right quantity. Reduce waste. Avoid shortages.</p>
+    </div>
+    <a class="download-link" href="/api/export">Download CSV report ↓</a>
+  </header>
+
+  <main class="container">
+    <section class="metric-grid" id="metrics">
+      <article class="metric-card"><span>Total prepared</span><strong id="preparedMetric">—</strong></article>
+      <article class="metric-card"><span>Total consumed</span><strong id="consumedMetric">—</strong></article>
+      <article class="metric-card"><span>Total wasted</span><strong id="wastedMetric">—</strong></article>
+      <article class="metric-card"><span>Waste percentage</span><strong id="wastePercentMetric">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">FORECAST</p><h2>Predict tomorrow's food demand</h2></div>
+        <span class="tag">Machine learning</span>
+      </div>
+      <form id="predictionForm" class="form-grid">
+        <label>Venue type
+          <select id="venueType">
+            <option>College Canteen</option><option>Hostel Mess</option><option>Restaurant</option>
+          </select>
+        </label>
+        <label>Prediction date <input id="targetDate" type="date" required></label>
+        <label>Expected students / customers <input id="attendance" type="number" min="0" value="450" required></label>
+        <label>Weather
+          <select id="weather"><option>Sunny</option><option>Cloudy</option><option>Rainy</option></select>
+        </label>
+        <label>Safety buffer (%)
+          <input id="buffer" type="number" min="0" max="50" value="10">
+        </label>
+        <label class="checkbox-label"><input id="holiday" type="checkbox"> Holiday / special occasion</label>
+        <fieldset class="food-picker full-width">
+          <legend>Choose food items</legend>
+          <div id="foodChoices" class="food-choices">Loading food items…</div>
+        </fieldset>
+        <button class="primary-button full-width" type="submit">Predict food quantity</button>
+      </form>
+      <div id="predictionResults" class="results-area" aria-live="polite"></div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">WEEKDAY PATTERNS</p><h2>Which day wastes more?</h2></div></div>
+        <label class="compact-label">Food item
+          <select id="analysisFood"></select>
+        </label>
+        <canvas id="weekdayChart"></canvas>
+        <p id="highestWasteDay" class="insight"></p>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">DAILY TRACKING</p><h2>Add a food record</h2></div></div>
+        <form id="recordForm" class="stacked-form">
+          <label>Date <input id="recordDate" type="date" required></label>
+          <label>Venue
+            <select id="recordVenue"><option>College Canteen</option><option>Hostel Mess</option><option>Restaurant</option></select>
+          </label>
+          <label>Food item <input id="recordFood" list="foodList" placeholder="e.g. Steamed Rice" required><datalist id="foodList"></datalist></label>
+          <div class="form-grid compact-grid">
+            <label>Unit <select id="recordUnit"><option>kg</option><option>L</option><option>pieces</option></select></label>
+            <label>Attendance <input id="recordAttendance" type="number" min="0" value="450" required></label>
+            <label>Prepared <input id="recordPrepared" type="number" min="0" step="0.01" required></label>
+            <label>Consumed <input id="recordConsumed" type="number" min="0" step="0.01" required></label>
+          </div>
+          <label>Weather <select id="recordWeather"><option>Sunny</option><option>Cloudy</option><option>Rainy</option></select></label>
+          <label class="checkbox-label"><input id="recordHoliday" type="checkbox"> Holiday / special occasion</label>
+          <button class="primary-button" type="submit">Save daily record</button>
+        </form>
+        <p id="recordMessage" class="message" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">RECENT HISTORY</p><h2>Latest food records</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Venue</th><th>Food</th><th>Prepared</th><th>Consumed</th><th>Wasted</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+    </section>
+    <p class="disclaimer">Demo dataset is simulated. Predictions are estimates, not guarantees. Review the recommended quantity and keep a suitable safety buffer.</p>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
